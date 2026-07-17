@@ -1,7 +1,7 @@
-Windows Registry Editor Version 5.00
+п»їWindows Registry Editor Version 5.00
 
 [HKEY_CURRENT_USER\Software\Classes\Directory\Background\shell\GitCloneHere]
-@="Клонировать репозиторий сюда"
+@="В Р»РѕРЅРёСЂРѕРІР°С‚СЊ СЂРµРїРѕР·РёС‚РѕСЂРёР№ СЃСЋРґР°"
 "Icon"="C:\\Program Files\\Git\\mingw64\\share\\git\\git-for-windows.ico"
 
 [HKEY_CURRENT_USER\Software\Classes\Directory\Background\shell\GitCloneHere\command]
