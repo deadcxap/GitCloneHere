@@ -1,4 +1,4 @@
-param(
+п»їparam(
     [Parameter(Mandatory = $true)]
     [string]$TargetPath
 )
@@ -19,50 +19,50 @@ function Show-ErrorBox {
     ) | Out-Null
 }
 
-# Проверяем целевую папку и переходим в неё.
+# РџСЂРѕРІРµСЂСЏРµРј С†РµР»РµРІСѓСЋ РїР°РїРєСѓ Рё РїРµСЂРµС…РѕРґРёРј РІ РЅРµС‘.
 try {
     if (-not (Test-Path -LiteralPath $TargetPath -PathType Container)) {
-        throw "Папка не существует."
+        throw "РџР°РїРєР° РЅРµ СЃСѓС‰РµСЃС‚РІСѓРµС‚."
     }
 
     Set-Location -LiteralPath $TargetPath -ErrorAction Stop
 }
 catch {
-    Show-ErrorBox "Не удалось открыть папку:`n$TargetPath`n`n$($_.Exception.Message)"
+    Show-ErrorBox "РќРµ СѓРґР°Р»РѕСЃСЊ РѕС‚РєСЂС‹С‚СЊ РїР°РїРєСѓ:`n$TargetPath`n`n$($_.Exception.Message)"
     exit 1
 }
 
-# Проверяем наличие Git.
+# РџСЂРѕРІРµСЂСЏРµРј РЅР°Р»РёС‡РёРµ Git.
 $git = Get-Command git.exe -ErrorAction SilentlyContinue
 
 if (-not $git) {
-    Show-ErrorBox "Git не найден в PATH.`n`nУстановите Git for Windows или добавьте git.exe в переменную PATH."
+    Show-ErrorBox "Git РЅРµ РЅР°Р№РґРµРЅ РІ PATH.`n`nРЈСЃС‚Р°РЅРѕРІРёС‚Рµ Git for Windows РёР»Рё РґРѕР±Р°РІСЊС‚Рµ git.exe РІ РїРµСЂРµРјРµРЅРЅСѓСЋ PATH."
     exit 1
 }
 
-# Получаем содержимое буфера обмена.
+# РџРѕР»СѓС‡Р°РµРј СЃРѕРґРµСЂР¶РёРјРѕРµ Р±СѓС„РµСЂР° РѕР±РјРµРЅР°.
 try {
     $clipboardText = Get-Clipboard -Raw -ErrorAction Stop
 }
 catch {
-    Show-ErrorBox "Не удалось прочитать буфер обмена.`n`n$($_.Exception.Message)"
+    Show-ErrorBox "РќРµ СѓРґР°Р»РѕСЃСЊ РїСЂРѕС‡РёС‚Р°С‚СЊ Р±СѓС„РµСЂ РѕР±РјРµРЅР°.`n`n$($_.Exception.Message)"
     exit 1
 }
 
 if ([string]::IsNullOrWhiteSpace($clipboardText)) {
-    Show-ErrorBox "Буфер обмена пуст."
+    Show-ErrorBox "Р‘СѓС„РµСЂ РѕР±РјРµРЅР° РїСѓСЃС‚."
     exit 1
 }
 
 $url = $clipboardText.Trim()
 
-# Не допускаем многострочное содержимое и пробелы внутри адреса.
+# РќРµ РґРѕРїСѓСЃРєР°РµРј РјРЅРѕРіРѕСЃС‚СЂРѕС‡РЅРѕРµ СЃРѕРґРµСЂР¶РёРјРѕРµ Рё РїСЂРѕР±РµР»С‹ РІРЅСѓС‚СЂРё Р°РґСЂРµСЃР°.
 if ($url -match '[\r\n]' -or $url -match '\s') {
-    Show-ErrorBox "В буфере обмена должна находиться одна ссылка на Git-репозиторий.`n`n$url"
+    Show-ErrorBox "Р’ Р±СѓС„РµСЂРµ РѕР±РјРµРЅР° РґРѕР»Р¶РЅР° РЅР°С…РѕРґРёС‚СЊСЃСЏ РѕРґРЅР° СЃСЃС‹Р»РєР° РЅР° Git-СЂРµРїРѕР·РёС‚РѕСЂРёР№.`n`n$url"
     exit 1
 }
 
-# Предварительно проверяем допустимый формат адреса.
+# РџСЂРµРґРІР°СЂРёС‚РµР»СЊРЅРѕ РїСЂРѕРІРµСЂСЏРµРј РґРѕРїСѓСЃС‚РёРјС‹Р№ С„РѕСЂРјР°С‚ Р°РґСЂРµСЃР°.
 $isGitUrl =
     $url -match '^https?://[^\s]+$' -or
     $url -match '^ssh://[^\s]+$' -or
@@ -70,11 +70,11 @@ $isGitUrl =
     $url -match '^git@[^\s:]+:.+$'
 
 if (-not $isGitUrl) {
-    Show-ErrorBox "В буфере обмена нет корректной ссылки на Git-репозиторий.`n`n$url"
+    Show-ErrorBox "Р’ Р±СѓС„РµСЂРµ РѕР±РјРµРЅР° РЅРµС‚ РєРѕСЂСЂРµРєС‚РЅРѕР№ СЃСЃС‹Р»РєРё РЅР° Git-СЂРµРїРѕР·РёС‚РѕСЂРёР№.`n`n$url"
     exit 1
 }
 
-# Проверяем адрес с помощью самого Git, ничего не скачивая.
+# РџСЂРѕРІРµСЂСЏРµРј Р°РґСЂРµСЃ СЃ РїРѕРјРѕС‰СЊСЋ СЃР°РјРѕРіРѕ Git, РЅРёС‡РµРіРѕ РЅРµ СЃРєР°С‡РёРІР°СЏ.
 $checkResult = & $git.Source ls-remote $url 2>&1
 $checkExitCode = $LASTEXITCODE
 
@@ -82,14 +82,14 @@ if ($checkExitCode -ne 0) {
     $details = ($checkResult | Out-String).Trim()
 
     if ([string]::IsNullOrWhiteSpace($details)) {
-        $details = "Git не смог получить сведения об удалённом репозитории."
+        $details = "Git РЅРµ СЃРјРѕРі РїРѕР»СѓС‡РёС‚СЊ СЃРІРµРґРµРЅРёСЏ РѕР± СѓРґР°Р»С‘РЅРЅРѕРј СЂРµРїРѕР·РёС‚РѕСЂРёРё."
     }
 
-    Show-ErrorBox "Ссылка не ведёт к доступному Git-репозиторию либо для него требуется авторизация.`n`n$url`n`n$details"
+    Show-ErrorBox "РЎСЃС‹Р»РєР° РЅРµ РІРµРґС‘С‚ Рє РґРѕСЃС‚СѓРїРЅРѕРјСѓ Git-СЂРµРїРѕР·РёС‚РѕСЂРёСЋ Р»РёР±Рѕ РґР»СЏ РЅРµРіРѕ С‚СЂРµР±СѓРµС‚СЃСЏ Р°РІС‚РѕСЂРёР·Р°С†РёСЏ.`n`n$url`n`n$details"
     exit 1
 }
 
-# Клонируем репозиторий в текущую папку.
+# РљР»РѕРЅРёСЂСѓРµРј СЂРµРїРѕР·РёС‚РѕСЂРёР№ РІ С‚РµРєСѓС‰СѓСЋ РїР°РїРєСѓ.
 $cloneResult = & $git.Source clone -- $url 2>&1
 $cloneExitCode = $LASTEXITCODE
 
@@ -97,10 +97,10 @@ if ($cloneExitCode -ne 0) {
     $details = ($cloneResult | Out-String).Trim()
 
     if ([string]::IsNullOrWhiteSpace($details)) {
-        $details = "Неизвестная ошибка Git."
+        $details = "РќРµРёР·РІРµСЃС‚РЅР°СЏ РѕС€РёР±РєР° Git."
     }
 
-    Show-ErrorBox "Не удалось клонировать репозиторий.`n`n$details"
+    Show-ErrorBox "РќРµ СѓРґР°Р»РѕСЃСЊ РєР»РѕРЅРёСЂРѕРІР°С‚СЊ СЂРµРїРѕР·РёС‚РѕСЂРёР№.`n`n$details"
     exit 1
 }
 
