@@ -1,0 +1,8 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\Background\shell\GitCloneHere]
+@="Клонировать репозиторий сюда"
+"Icon"="C:\\Program Files\\Git\\mingw64\\share\\git\\git-for-windows.ico"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\Background\shell\GitCloneHere\command]
+@="powershell.exe -WindowStyle Hidden -NoProfile -ExecutionPolicy Bypass -Command \"& (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'GitCloneHere\\CloneHere.ps1') -TargetPath '%V'\""
